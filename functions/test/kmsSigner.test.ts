@@ -46,7 +46,7 @@ describe("the deployed client configuration", () => {
 
     expect(new Set(keysOf("https://nubecita.app/oauth/client-metadata.json"))).toEqual(new Set(["nubecita-prod"]));
     expect(new Set(keysOf("https://nubecita.app/oauth/client-metadata-test.json"))).toEqual(new Set(["nubecita-test"]));
-    for (const name of ["rehearsal", "rehearsal2"]) {
+    for (const name of ["rehearsal", "rehearsal2", "rehearsal3"]) {
       expect(new Set(keysOf(`https://nubecita.app/oauth/client-metadata-${name}.json`))).toEqual(new Set(["nubecita-rehearsal"]));
     }
   });
