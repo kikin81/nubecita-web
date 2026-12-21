@@ -58,6 +58,12 @@ export const CLIENTS: readonly ClientConfig[] = [
     defaultKid: "rehearsal2-1",
     keys: {"rehearsal2-1": keyVersion("nubecita-rehearsal", 1)},
   },
+  {
+    // Third rehearsal, run with the minimum refresh interval switched on.
+    clientId: "https://nubecita.app/oauth/client-metadata-rehearsal3.json",
+    defaultKid: "rehearsal3-1",
+    keys: {"rehearsal3-1": keyVersion("nubecita-rehearsal", 1)},
+  },
 ];
 
 /**
