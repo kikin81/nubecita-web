@@ -50,6 +50,14 @@ export const CLIENTS: readonly ClientConfig[] = [
     defaultKid: "rehearsal-1",
     keys: {"rehearsal-1": keyVersion("nubecita-rehearsal", 1)},
   },
+  {
+    // Second rehearsal of the switch to a confidential client. Signs with the
+    // first rehearsal's key under an id of its own, so its requests can be
+    // told apart in the logs.
+    clientId: "https://nubecita.app/oauth/client-metadata-rehearsal2.json",
+    defaultKid: "rehearsal2-1",
+    keys: {"rehearsal2-1": keyVersion("nubecita-rehearsal", 1)},
+  },
 ];
 
 /**
