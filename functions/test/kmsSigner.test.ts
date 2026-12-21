@@ -33,7 +33,7 @@ describe("the deployed client configuration", () => {
 
   it("only serves Nubecita's own published client metadata files", () => {
     for (const client of CLIENTS) {
-      expect(client.clientId).toMatch(/^https:\/\/nubecita\.app\/oauth\/client-metadata(-[a-z]+)?\.json$/);
+      expect(client.clientId).toMatch(/^https:\/\/nubecita\.app\/oauth\/client-metadata(-[a-z0-9]+)?\.json$/);
     }
     expect(new Set(CLIENTS.map((client) => client.clientId)).size).toBe(CLIENTS.length);
   });
@@ -46,5 +46,8 @@ describe("the deployed client configuration", () => {
 
     expect(new Set(keysOf("https://nubecita.app/oauth/client-metadata.json"))).toEqual(new Set(["nubecita-prod"]));
     expect(new Set(keysOf("https://nubecita.app/oauth/client-metadata-test.json"))).toEqual(new Set(["nubecita-test"]));
+    for (const name of ["rehearsal", "rehearsal2"]) {
+      expect(new Set(keysOf(`https://nubecita.app/oauth/client-metadata-${name}.json`))).toEqual(new Set(["nubecita-rehearsal"]));
+    }
   });
 });
