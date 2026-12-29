@@ -7,12 +7,15 @@ body { background: var(--surface); color: var(--fg-1); overflow-x: hidden; }
 .page { min-height: 100vh; }
 
 a { color: inherit; text-decoration: none; }
+/* Long identifiers in the legal pages must not widen a narrow screen. */
+code { overflow-wrap: anywhere; }
 
 /* ── Buttons ───────────────────────────────────────── */
 .btn {
   display: inline-flex; align-items: center; gap: 8px;
   height: 44px; padding: 0 22px; border-radius: 999px;
   font-family: var(--font-body); font-weight: 600; font-size: 14px;
+  white-space: nowrap;
   border: none; cursor: pointer;
   transition: transform var(--dur-medium-2) var(--ease-spring-bouncy),
               background var(--dur-short-4) ease, box-shadow var(--dur-short-4) ease;
@@ -30,6 +33,8 @@ a { color: inherit; text-decoration: none; }
               backdrop-filter var(--dur-medium-2) ease,
               box-shadow var(--dur-medium-2) ease;
 }
+/* Over the blue hero, in either theme. */
+.nav:not(.nav--scrolled) { color: #fff; }
 .nav__inner {
   max-width: 1280px; margin: 0 auto; padding: 16px 32px;
   display: flex; align-items: center; gap: 32px;
@@ -68,7 +73,16 @@ a { color: inherit; text-decoration: none; }
 
 @media (max-width: 760px) {
   .nav__links { display: none; }
-  .nav__inner { padding: 12px 20px; }
+  .nav__inner { padding: 12px 20px; gap: 12px; }
+  .nav__cta { margin-left: auto; }
+  .nav__theme { flex-shrink: 0; }
+}
+@media (max-width: 400px) {
+  .nav__cta .btn { padding: 0 16px; }
+  .nav__cta .btn .material-symbols-rounded { display: none; }
+}
+@media (max-width: 340px) {
+  .nav__wordmark { display: none; }
 }
 
 /* ── Hero ──────────────────────────────────────────── */
@@ -86,7 +100,8 @@ a { color: inherit; text-decoration: none; }
 .hero__copy { padding-top: 24px; }
 .hero__eyebrow {
   display: inline-flex; align-items: center; gap: 8px;
-  height: 32px; padding: 0 14px; border-radius: 999px;
+  min-height: 32px; padding: 6px 14px; border-radius: 999px;
+  box-sizing: border-box; line-height: 1.4;
   background: rgba(255,255,255,0.15); backdrop-filter: blur(8px);
   border: 1px solid rgba(255,255,255,0.22);
   font-family: var(--font-body); font-weight: 600; font-size: 12px;
@@ -124,7 +139,7 @@ a { color: inherit; text-decoration: none; }
 }
 .hero__secondary:hover { background: rgba(255,255,255,0.12); }
 .hero__meta {
-  display: flex; gap: 12px; align-items: center;
+  display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center;
   font-size: 13px; color: rgba(255,255,255,0.78);
 }
 .hero__meta b { color: #fff; }
@@ -195,8 +210,30 @@ a { color: inherit; text-decoration: none; }
 
 @media (max-width: 960px) {
   .hero__inner { grid-template-columns: 1fr; }
-  .hero__phones { height: 540px; margin-top: 24px; }
-  .hero__phone--back { transform: translate(-80px, 30px) scale(0.85) rotate(-6deg); }
+  .hero__phones { height: 620px; margin-top: 24px; }
+  .hero__phone--front { transform: translateX(70px); }
+  .hero__phone--back { transform: translate(-90px, 24px) scale(0.9) rotate(-6deg); }
+  .scroll-hint { display: none; }
+}
+@media (max-width: 600px) {
+  .hero { padding: 104px 20px 48px; }
+  .hero__title { font-size: clamp(40px, 13vw, 72px); }
+  /* The badge PNG and the text link carry their own inset; pull both back
+     to the text edge. */
+  .hero__cta .play-badge { margin-left: -13px; }
+  .hero__secondary { margin-left: -16px; }
+  /* Both phones scale with the screen, so neither one runs off the edge. */
+  .hero__phones { height: calc(min(56vw, 260px) * 2.2 + 48px); margin-top: 8px; }
+  .hero__phones .device--phone { width: min(56vw, 260px); padding: 6px; border-radius: min(7.5vw, 40px); }
+  .hero__phones .device__screen { border-radius: min(6vw, 32px); }
+  .hero__phone--front { transform: translateX(13vw); }
+  .hero__phone--back { transform: translate(-15vw, 16px) scale(0.9) rotate(-6deg); }
+}
+@media (max-width: 380px) {
+  .hero__eyebrow { font-size: 11px; letter-spacing: 0.02em; }
+}
+@media (max-width: 340px) {
+  .hero__meta-dot { display: none; }
 }
 
 /* ── Platform strip ────────────────────────────────── */
@@ -338,6 +375,7 @@ a { color: inherit; text-decoration: none; }
   color: rgba(255,255,255,0.92);
 }
 .adaptive__list .material-symbols-rounded {
+  flex-shrink: 0;
   width: 28px; height: 28px; border-radius: 999px;
   background: rgba(255,255,255,0.15);
   display: inline-flex; align-items: center; justify-content: center;
@@ -390,6 +428,9 @@ a { color: inherit; text-decoration: none; }
   color: var(--fg-1); margin: 0 auto 24px;
   max-width: 980px; font-style: italic;
 }
+@media (max-width: 760px) {
+  .manifesto { padding: 96px 20px; }
+}
 .manifesto__by {
   font-family: var(--font-body); font-size: 13px; color: var(--fg-3);
   letter-spacing: 0.04em;
@@ -435,6 +476,10 @@ a { color: inherit; text-decoration: none; }
   font-family: var(--font-mono);
 }
 
+@media (max-width: 760px) {
+  .cta { padding: 88px 20px; }
+}
+
 /* ── FAQ ───────────────────────────────────────────── */
 .faq {
   padding: 120px 32px;
@@ -452,12 +497,13 @@ a { color: inherit; text-decoration: none; }
 }
 .faq__item:hover { background: var(--surface-container); }
 .faq__q {
-  display: flex; align-items: center; justify-content: space-between;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
   padding: 24px 0;
   font-family: var(--font-body); font-weight: 600; font-size: 18px;
   color: var(--fg-1);
 }
 .faq__chev {
+  flex-shrink: 0;
   width: 32px; height: 32px; border-radius: 999px;
   background: var(--surface-container-high); color: var(--fg-1);
   display: inline-flex; align-items: center; justify-content: center;
@@ -473,7 +519,17 @@ a { color: inherit; text-decoration: none; }
 .faq__a {
   overflow: hidden; min-height: 0;
   font-size: 16px; line-height: 26px; color: var(--fg-2);
-  padding: 0 0 24px; margin: 0; max-width: 720px;
+  padding: 0; margin: 0; max-width: 720px;
+}
+/* The bottom gap sits inside the clipped box. As padding it would keep a
+   closed answer 24px tall, with its first line showing. */
+.faq__a::after { content: ''; display: block; height: 24px; }
+
+@media (max-width: 760px) {
+  .faq { padding: 80px 20px; }
+  .faq__header { margin-bottom: 40px; }
+  .faq__item { padding: 4px 20px; }
+  .faq__q { padding: 20px 0; font-size: 17px; }
 }
 
 /* ── Footer ────────────────────────────────────────── */
@@ -521,5 +577,20 @@ a { color: inherit; text-decoration: none; }
 @media (max-width: 760px) {
   .footer__top { grid-template-columns: 1fr; gap: 32px; }
   .footer__cols { grid-template-columns: repeat(2, 1fr); }
+  .footer { padding: 64px 20px 24px; }
   .footer__bottom { flex-direction: column; gap: 8px; }
+  /* Finger-sized links */
+  .footer__col { gap: 0; }
+  .footer__col a { padding: 11px 0; }
+  .footer__legal { display: block; }
+  .footer__legal a { display: inline-block; padding: 12px 4px; }
+  .footer__legal a:first-of-type { padding-left: 0; }
+  .footer__legal-sep { display: none; }
+}
+
+/* ── Legal pages (their base styles are inline) ────── */
+@media (max-width: 760px) {
+  main.legal-page { padding: 24px 20px 64px; }
+  main.legal-page header { margin-bottom: 32px; }
+  main.legal-page .back { padding: 10px 0; margin-bottom: 12px; }
 }
