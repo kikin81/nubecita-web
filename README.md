@@ -23,6 +23,7 @@ repository via GitHub Pages.
 ├── firebase.json                 Function + Hosting rewrite (auth.nubecita.app) + Firestore rules
 ├── firestore.rules               Deny-all rules for the backend's replay database
 ├── assets/                       Logos, OG image, illustrations
+├── assets/screenshots/           App screenshots on the landing page
 └── .github/workflows/ci.yml      Link check + HTML validation + pre-commit
 ```
 
@@ -240,6 +241,31 @@ rsvg-convert -w 1200 -h 630 assets/og-image.svg -o assets/og-image.png
 
 The PNG and SVG should be committed together so the source stays in lockstep
 with the rendered card.
+
+### Refreshing the app screenshots
+
+The images in `assets/screenshots/` are WebP copies of the Play Store captures
+in the app repository, under `fastlane/metadata/android/en-US/images/`. The
+phone and tablet captures there sit on a captioned sky background, so only the
+screen is cropped out; the page draws the device frame in CSS (`.device` in
+`styles.css`).
+
+| File | Source | Crop (w×h+x+y) | Width |
+| --- | --- | --- | --- |
+| `phone-feed` | `phoneScreenshots/01_feed_framed.jpg` | 706×1574+187+303 | 706 |
+| `phone-translate` | `phoneScreenshots/02_translate_framed.jpg` | 706×1574+187+303 | 706 |
+| `phone-chat` | `phoneScreenshots/06_chat_framed.jpg` | 706×1574+187+303 | 706 |
+| `phone-profile` | `phoneScreenshots/08_profile_framed.jpg` | 706×1574+187+303 | 706 |
+| `tablet-thread` | `tenInchScreenshots/05_big_screen_framed.jpg` | 2144×1336+208+52 | 1400 |
+| `foldable-chat` | `foldableScreenshots/store/02_1x1_chat.jpg` | none | 1000 |
+| `xr-feed`, `xr-feed-1000` | `xrScreenshots/01_feed.jpg` | none | 2000, 1000 |
+| `wear-feed` | `wearScreenshots/01_feed.png` | none | 454 |
+
+For example, with ImageMagick:
+
+```sh
+magick 01_feed_framed.jpg -crop 706x1574+187+303 +repage -quality 82 phone-feed.webp
+```
 
 ## Related
 
