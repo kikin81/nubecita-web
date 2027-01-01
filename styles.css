@@ -1,5 +1,7 @@
 /* Nubecita landing page styles */
-@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap');
+/* Only the icons the site uses; the full font is over 5 MB. To add an icon,
+   add its name to icon_names, keeping the list in alphabetical order. */
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz@20&icon_names=add,android,arrow_forward,check,code,dark_mode,devices_fold,download,head_mounted_device,light_mode,remove,smartphone,tablet_android,watch&display=block');
 @import url('./colors_and_type.css');
 
 html, body { margin: 0; padding: 0; }
